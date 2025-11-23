@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="cart1.css">
+ </head>
+ <body>
+    <header>
+        <nav>
+            <ul>
+                <li><a class="cart" href="login.html">Home</a></li>
+                <li><a class="cart" href="catalogue.html">Shop</a></li>
+                <li><a class="cart" href="cart.html">Cart</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="cart-container">
+            <h2>Shopping Cart</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <img src="bl1.jpg" alt="Product 1">
+                            <br><span>Product 1</span><br>
+                        </td>
+                        <td>₹199/-</td>
+                        <td>
+                            <input type="number" value="1">
+                        </td>
+                        <td>₹199/-</td>
+                        <td>
+                            <button>Remove</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <img src="bp1.jpg" alt="Product 2">
+                            <br><span>Product 2</span><br>
+                        </td>
+                        <td>₹550/-</td>
+                        <td>
+                            <input type="number" value="2">
+                        </td>
+                        <td>₹550/-</td>
+                        <td>
+                            <button>Remove</button>
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3">Subtotal:</td>
+                        <td colspan="2">₹749/-</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">Tax (8%):</td>
+                        <td colspan="2">₹44/-</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">Total:</td>
+                        <td colspan="2">₹793/-</td>
+                    </tr>
+                </tfoot>
+            </table>
+            <br><button>Checkout</button>
+        </section>
+
+        <section class="payment-processing">
+            <form action="payment-processing.php" method="post">
+                <div class="container">
+                    <h1>Confirm Your Payment</h1>
+                    <div class="row1">
+                        <div class="owner">
+                            <label for="text">Cardholder Name :</label><br>
+                            <input type="text" id="input-field" placeholder="Cardholder Name" name="Owner">
+                        </div>
+                        <div class="cvv">
+                            <label for="text">CVV :</label><br>
+                            <input type="text" id="input-field" placeholder="CVV value" name="cvv" maxlength="4" pattern="[0-9]{3,4}" required>
+                        </div>
+                    </div>
+                    <div class="row2">
+                        <div class="CardNo.">
+                            <br><label for="text">Card Number :</label><br>
+                            <input type="Number" id="input-field" placeholder="Card Number" name="Number"  maxlength="19" pattern="[0-9\s]{13,19}" required>
+                        </div>
+                    </div>
+                    <div class="row3">
+                        <div class="exp-date">
+                            <br><label for="text">Expiration Date :</label><br>
+                            <div class="expdate">
+                                <select name="month" id="month">
+                                    <option value="Jan">Jan</option>
+                                    <option value="Feb">Feb</option>
+                                    <option value="Mar">Mar</option>
+                                    <option value="Apr">Apr</option>
+                                    <option value="May">May</option>
+                                    <option value="Jun">Jun</option>
+                                    <option value="Jul">Jul</option>
+                                    <option value="Aug">Aug</option>
+                                    <option value="Sep">Sep</option>
+                                    <option value="Oct">Oct</option>
+                                    <option value="Nov">Nov</option>
+                                    <option value="Dec">Dec</option>
+                                </select>
+                                <select name="year" id="year">
+                                    <option value="2025">2025</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2021">2021</option>
+                                    <option value="2020">2020</option>
+                                </select>
+
+                                <div class="cards">
+                                    <img src="paypal.jpg" alt="paypal">
+                                    <img src="visa.jpg" alt="visa">
+                                    <img src="mastercard.jpg" alt="mastercard">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br><br><button>confirm</button><br>
+                </div>
+            </form>
+        </section>
+    </main>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+    // Cart Functionality
+    const cartContainer = document.querySelector(".cart-container tbody");
+    const subtotalElement = document.querySelector("tfoot tr:nth-child(1) td:nth-child(2)");
+    const taxElement = document.querySelector("tfoot tr:nth-child(2) td:nth-child(2)");
+    const totalElement = document.querySelector("tfoot tr:nth-child(3) td:nth-child(2)");
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || []; // Retrieve cart data
+    let subtotal = 0;
+
+    const renderCart = () => {
+        cartContainer.innerHTML = ""; // Clear previous cart items
+        subtotal = 0; // Reset subtotal
+
+        cart.forEach((product, index) => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>
+                    <img src="${product.image}" alt="${product.details}" style="width:100px; height:100px;">
+                    <br><span>${product.details}</span>
+                </td>
+                <td>₹${product.price.toFixed(2)}/-</td>
+                <td>
+                    <input type="number" value="${product.quantity}" min="1" data-index="${index}">
+                </td>
+                <td>₹${(product.price * product.quantity).toFixed(2)}/-</td>
+                <td>
+                    <button data-index="${index}">Remove</button>
+                </td>
+            `;
+            cartContainer.appendChild(row);
+            subtotal += product.price * product.quantity;
+        });
+
+        const tax = subtotal * 0.08; // 8% tax
+        const total = subtotal + tax;
+
+        subtotalElement.textContent = `₹${subtotal.toFixed(2)}/-`;
+        taxElement.textContent = `₹${tax.toFixed(2)}/-`;
+        totalElement.textContent = `₹${total.toFixed(2)}/-`;
+    };
+
+    // Render the cart on page load
+    renderCart();
+
+    // Update Quantity
+    cartContainer.addEventListener("change", (event) => {
+        if (event.target.type === "number") {
+            const index = event.target.dataset.index;
+            const newQuantity = parseInt(event.target.value, 10);
+
+            cart[index].quantity = newQuantity;
+            localStorage.setItem("cart", JSON.stringify(cart)); // Save updated cart
+            renderCart(); // Re-render cart dynamically
+        }
+    });
+
+    // Remove Item
+    cartContainer.addEventListener("click", (event) => {
+        if (event.target.tagName === "BUTTON") {
+            const index = event.target.dataset.index;
+
+            cart.splice(index, 1); // Remove item
+            localStorage.setItem("cart", JSON.stringify(cart)); // Save updated cart
+            renderCart(); // Re-render cart dynamically
+        }
+    });
+
+    // Checkout Action (optional)
+    document.querySelector("button").addEventListener("click", () => {
+        if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+        alert("Proceeding to checkout!");
+        localStorage.removeItem("cart"); // Clear cart after checkout
+        renderCart(); // Refresh cart display
+    });
+
+    // Payment Form Validation
+    const paymentForm = document.querySelector("form");
+    paymentForm.addEventListener("submit", (event) => {
+        const cardholderName = document.querySelector('input[name="Owner"]').value.trim();
+        const cardNumber = document.querySelector('input[name="Number"]').value.trim();
+        const cvv = document.querySelector('input[name="cvv"]').value.trim();
+        const month = document.querySelector("#month").value;
+        const year = document.querySelector("#year").value;
+
+        let isValid = true;
+        let errorMessage = "";
+
+        // Validate Cardholder Name
+        if (!cardholderName) {
+            isValid = false;
+            errorMessage += "Cardholder Name is required.\n";
+        }
+
+        // Validate Card Number
+        if (!cardNumber) {
+            isValid = false;
+            errorMessage += "Card Number is required.\n";
+        } else if (!/^[0-9]{13,19}$/.test(cardNumber)) {
+            isValid = false;
+            errorMessage += "Card Number must be 13 to 19 digits.\n";
+        }
+
+        // Validate CVV
+        if (!cvv) {
+            isValid = false;
+            errorMessage += "CVV is required.\n";
+        } else if (!/^[0-9]{3,4}$/.test(cvv)) {
+            isValid = false;
+            errorMessage += "CVV must be 3 or 4 digits.\n";
+        }
+
+        // Validate Expiration Date
+        if (!month || !year) {
+            isValid = false;
+            errorMessage += "Expiration Date is required.\n";
+        }
+
+        if (!isValid) {
+            event.preventDefault(); // Stop form submission
+            alert(errorMessage); // Display error message
+        } else {
+            alert("Payment successful! Thank you for your purchase.");
+        }
+    });
+});
+    </script>
+ </body>
+ </html>

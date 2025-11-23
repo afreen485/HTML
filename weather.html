@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body style="background-color: bisque; display: flex; justify-content: center; align-items: center;">
+    <table>
+        <th><b><h1>Weather Information</h1></b></th>
+        <tr>
+            <td><input type="text" id="city" placeholder="Enter city name"></td><br>
+        </tr>
+        <tr>
+            <td><button onclick="fetchWeather()">Get Weather</button></td><br>
+        </tr>
+    </table>
+    <canvas id="weatherChart" style="margin-top: 60px; width: auto;"></canvas>
+    <script src="weather.js"></script>
+</body>
+</html>

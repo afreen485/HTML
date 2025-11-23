@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue</title>
+    <link rel="stylesheet" href="catalogue.css">
+</head>
+<body>
+    <main style="background-color: aliceblue;">
+        <div class="bdy">
+            <div class="row1">
+                <div class="product-container">
+                    <img src="watch1.jpg" alt="Crestello Watch" class="product-image">
+                    <div class="product-details">
+                        <strong>CRESTELLO</strong> <br>
+                        Silicon Strap Analog Wrist Watch For Women.<br><b><i>₹280/-</i></b>
+                    </div><br>
+                    <a href="cart.html" class="button">Add to Cart</a>
+                </div>
+                <div class="product-container">
+                    <img src="td1.jpg" alt="Teddybear" class="product-image">
+                    <div class="product-details">
+                        <strong>Brown Teddy Bear</strong><br>
+                        Stuffed Animal with Heart,Footprints & Heart-Nose.<br><b><i>₹599/-</i></b>
+                    </div><br>
+                    <a href="cart.html" class="button">Add to Cart</a>
+                </div>
+                <div class="product-container">
+                    <img src="dn1.jpg" alt="Death Note" class="product-image">
+                    <div class="product-details">
+                        <strong>craft maniacs DEATH NOTE</strong><br>
+                        A5 notebook RULED 160 pages.<br><b><i>₹199/-</i></b> 
+                    </div><br>
+                    <a href="cart.html" class="button">Add to Cart</a>
+                </div>
+                <div class="product-container">
+                    <img src="kkp.jpg" alt="Cotton Men's Kurta Paijama Set" class="product-image">
+                     <div class="product-details">
+                        <strong>Cotton Men's Kurta Paijama Set</strong><br>
+                        Men's wedding kurta,Festival kurta.<br><b><i>₹3,000/-</i></b>
+                    </div><br>
+                    <a href="cart.html" class="button">Add to Cart</a>
+                </div>
+            </div>
+
+            <div class="row1">
+                <div class="product-container">
+                    <img src="bl1.jpg" alt="Bracelet" class="product-image">
+                    <div class="product-details">
+                        <br><strong>YELLOW CHIMES</strong> <br>
+                        Metal Rhodium Bracelet.<br><b><i>₹199/-</i></b>
+                    </div><br>
+                    <a href="cart.html" class="button">Add to Cart</a>
+                </div>
+                <div class="product-container">
+                    <img src="bp1.jpg" alt="Bag" class="product-image" style="height: 280px;">
+                    <div class="product-details">
+                        <strong>Skybags 30L</strong><br>
+                        Printed School Backpack For Kids.<br><b><i>₹550/-</i></b>
+                    </div><br>
+                    <a href="cart.html" class="button">Add to Cart</a>
+                </div>
+                <div class="product-container">
+                    <img src="j1.jpg" alt="Necklace" class="product-image">
+                    <div class="product-details">
+                        <strong>Unicra Bride Necklace Set</strong><br>
+                        Bridal Wedding Jewellery sets Rhinestone Choker Necklace.<br><b><i>₹3529/-</i></b> 
+                    </div><br>
+                    <a href="cart.html" class="button">Add to Cart</a>
+                </div>
+                <div class="product-container">
+                    <img src="lp1.jpg" alt="laptop" class="product-image">
+                    <div class="product-details">
+                        <strong>Lenovo Yoga Slim & Aura Edition</strong> <br>
+                        Intel Evo Core Ultra 7 258V, 83HM004NIN AI laptop.<br><b><i>₹1,47,990/-</i></b>
+                    </div><br>
+                    <a href="cart.html" id="#next-button" class="button">Add to Cart</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", () => {
+    // Select all "Add to Cart" buttons
+    const buttons = document.querySelectorAll(".button");
+
+    // Add event listeners to each button
+    buttons.forEach((button) => {
+        button.addEventListener("click", (event) => {
+            event.preventDefault(); // Prevent default behavior
+            
+            // Extract product details from the parent container
+            const productContainer = button.closest(".product-container"); // Use a more specific container class
+            const productImage = productContainer.querySelector(".product-image")?.src || ""; // Get product image
+            const productDetails = productContainer.querySelector(".product-details")?.innerText || ""; // Get product details
+            const productPriceText = productDetails.match(/₹(\d+[\d,]*)/); // Extract price with regex
+            const productPrice = productPriceText ? parseFloat(productPriceText[1].replace(/,/g, "")) : 0; // Parse the price
+
+            // Create a product object
+            const product = {
+                image: productImage,
+                details: productDetails,
+                price: productPrice,
+                quantity: 1 // Default quantity
+            };
+
+            // Send product data to the server using AJAX (Fetch API)
+            fetch("catalogue.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(product)
+            })
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                return response.json(); // Parse the JSON response
+            })
+            .then((data) => {
+                console.log("Server Response:", data); // Log the response for debugging
+                alert("Product added to cart successfully!"); // Show success message
+            })
+            .catch((error) => {
+                console.error("Error:", error); // Log errors
+                alert("Failed to add the product to the cart. Please try again."); // Show error message
+            });
+        });
+    });
+});
+    </script>
+</body>
+</html>
+
+

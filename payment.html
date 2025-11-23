@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin-left: 10px;
+        }
+        .details2{
+            display: flex;
+            font-size: larger;
+        }
+        .details1{
+            font-size: larger;
+        }
+        fieldset{
+            background-color: white;
+            width: 700px;
+            height: 400px;
+            display: flex;
+            flex-direction:column ;
+            border: 3px solid black;
+            
+        }
+        button{
+            background-color: rgb(75, 224, 75);
+            width: 150px;
+        }
+        .button{
+             display: flex;
+            justify-content: center;
+        }
+        legend{
+            font-size: xx-large;
+            text-align: center;
+        }
+        img{
+            width: 80px;
+            height: 60px;
+        }
+        .pictures{
+            text-align: center;
+        }
+        body{
+            background-color:white(204, 123, 204);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <fieldset>
+        <legend>PAYMENT FORM</legend>
+        <br><br><div class="pictures">
+            <img src="paypal.jpg" alt="unavailable">
+            <img src="mastercard.jpg" alt="unavailable">
+            <img src="visa.jpg" alt="unavailable">
+        </div>
+        <div class="details1">
+            <label for="Text">Card number</label><br>
+            <input type="Text" name="Name" placeholder="1234 5678 9012 3456"><br><br>
+            <label for="Text">Name on card</label><br>
+            <input type="Text" name="Name" placeholder="EX.Keerthi"><br><br>
+        </div>
+        <div class="details2">
+            <label for="Text">Expiry date&nbsp;&nbsp;&nbsp;<br></label>
+            <input type="date" name="Name" placeholder="09/17"><br><br>
+            <label for="Text">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Security code&nbsp;&nbsp;&nbsp;</label>
+            <input type="Text" name="Name" placeholder="..." maxlength="3" required><br><br>
+        </div><br><br>
+        <div class="button">
+            <button>SUBMIT</button>
+        </div>
+    </fieldset>
+    
+</body>
+</html>

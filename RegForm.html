@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+    <html>
+        <head><title><h1>Registration Form</h1></title>
+        <style>
+            .margin label,input,select,textarea,image{
+                margin-left: 10px;
+            }
+            .change:hover input{
+                font-size: 14px;
+            }
+            .change:hover select{
+                font-size: medium;
+            }
+            .button{
+                background-color: rgb(156, 147, 147);
+                text-align: center;
+                color: white;
+                display: inline-block;
+                padding: 10px;
+                cursor: pointer;
+                font-size: 16px;
+                text-decoration: none;
+                border-radius: 3px;
+                border: 1px solid black;
+            }
+
+            .button:hover{
+                background-color: rgb(121, 183, 27);
+            }
+        </style></head>  
+        <body style="background-color:hwb(210 95% 4%)">
+            <div style="display : flex; justify-content: center; align-items: center;"> 
+            <form style="height:1123px; width:749px; background-color: skyblue; border-style:solid;" method="post" action="register.php">
+                <br/><header align="center" style="font-size:20px; height: 40px; display : flex; justify-content: center; align-items: center; background-color:hwb(224 55% 5% / 0.863)"><b><u>Registration Form</u></b></header>
+                <h3 align="center">Please kindly fill all the details mentioned below.</h3>
+                <table class="margin"  align="center" border="1" style="font-size: large; height:920px; width:700px;"> 
+                    <tr class="change">
+                        <td>
+                            <label for="name">First Name :</label>
+                        </td>
+                        <td>
+                            <input type="text" id="name" placeholder="First Name" name="name">
+                        </td>
+                        <td rowspan="2"><image style="margin-left: 20px; background-size: cover;" src="itachi.jpg" height="100" width="100"></image></td>
+                    </tr>
+                    <tr class="change">
+                        <td>
+                            <label for="name">Last Name :</label>
+                        </td>
+                        <td>
+                            <input type="text" id="name" placeholder="Last Name" name="name">
+                        </td>
+                    </tr>
+                    <tr class="change">
+                        <td>
+                            <label for="name">Email ID :</label>
+                        </td>
+                        <td>
+                            <input type="email" id="email" placeholder="Email ID" name="email">
+                        </td>
+                    </tr>
+                    <tr class="change">
+                        <td>
+                            <label for="name">Password :</label>
+                        </td>
+                        <td>
+                            <input type="password" id="password" placeholder="Password" name="password">
+                        </td>
+                    </tr>
+                    <tr class="change">
+                        <td>
+                            <label for="name">Select Gender : </label>
+                        </td>
+                        <td>
+                            <input type="radio" id="gender" name="gender">Male
+                            <input type="radio" id="gender" name="gender">Female
+                            <input type="radio" id="gender" name="gender">Others
+                        </td>
+                    </tr>
+                    <tr class="change">
+                        <td> 
+                            <br/><label for="Highest Qualification">Highest Qualification :</label>
+                        </td>
+                        <td>
+                            <br/><select name="Highest Qualification" id="Highest Qualification">
+                                <option value="Phd">Phd</option>
+                                <option value="Mtech">Mtech</option>
+                                <option value="Btech">Btech</option>
+                                <option value="Diploma">Diploma</option>
+                                <option value="Inter">Inter</option>
+                                <option value="SSC">SSC</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </td>
+                    </tr>  
+                    <tr>
+                        <td>
+                            <br/><label for="Technical Skills">Technical Skills :</label>
+                        </td>
+                    </tr>
+                    <tr class="change">
+                        <td> 
+                            <input type="checkbox" id="MS Office" name="skills">
+                            <label for="MS Office">MS Office</label>
+                        </td>
+                        <td> 
+                            <input type="checkbox" id="PHP" name="skills">
+                            <label for="PHP">PHP</label>
+                        </td>
+                        <td> 
+                            <input type="checkbox" id="MYSQL" name="skills">
+                            <label for="MYSQL">MYSQL</label>
+                        </td>
+                    </tr>
+                    <tr class="change">
+                        <td> 
+                            <input type="checkbox" id="C" name="skills">
+                            <label for="C">C</label>
+                        </td>
+                        <td> 
+                            <input type="checkbox" id="C++" name="skills">
+                            <label for="C++">C++</label>
+                        </td>
+                        <td> 
+                            <input type="checkbox" id="JavaScript" name="skills">
+                            <label for="JavaScript">JavaScript</label>
+                        </td>
+                    </tr>
+                    <tr class="change">
+                        <td> 
+                            <input type="checkbox" id="Python" name="skills">
+                            <label for="Python">Python</label>
+                        </td>
+                        <td> 
+                            <input type="checkbox" id="XML" name="skills">
+                            <label for="XML">XML</label>
+                        </td>
+                        <td> 
+                            <input type="checkbox" id="HTML" name="skills">
+                            <label for="HTML">HTML</label>
+                        </td>
+                    </tr>
+                    <tr class="change">
+                        <td> 
+                            <input type="checkbox" id="CSS" name="skills">
+                            <label for="CSS">CSS</label>
+                        </td>
+                        <td> 
+                            <input type="checkbox" id="TCL/TK" name="skills">
+                            <label for="TCL/TK">TCL/TK</label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <br/><label for="fileselect">Upload Resume :</label>  
+                        </td>
+                        <td>
+                            <br/><input type="file" id="fileselect" name="upload">  
+                        </td>
+                    </tr>
+                    <tr class="change">
+                        <td>
+                            <label for="Description">Address :</label> 
+                        </td>
+                        <td colspan="2">
+                            <br/><textarea placeholder="Enter Address....." rows="10" cols="50" name="Description" id="Description"></textarea>
+                        </td>
+                    </tr> 
+                    <tr class="change">
+                        <td><br/><label for="Clicks on">Clicks on : </label></td>
+                            <td colspan="2"><input type="submit" name="submit">
+                                <input type="reset" name="reset"></td>
+                    </tr>
+                </table>    
+                <div align="center" style="margin-top: 20px;">
+                    <a href="login.html" class="button">Go Back</a>
+                </div>
+            </form>
+            <script src="reg.js"></script>
+        </body>
+    </html>
